@@ -52,9 +52,17 @@ jobs:
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
+      # Upload the site as it exists in THIS workspace, i.e. with the data just
+      # fetched above. The deploy job must not run actions/checkout: checkout
+      # resolves the SHA that triggered the run, which predates the data commit
+      # pushed above, so it would publish one update behind.
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
   deploy:
     needs: fetch
-    if: needs.fetch.outputs.changed == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -63,17 +71,12 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
       - name: Configure Pages
         uses: actions/configure-pages@v5
-
-      - name: Upload site artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
 
       - name: Deploy to GitHub Pages
         id: deployment
