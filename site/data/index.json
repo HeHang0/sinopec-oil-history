@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T11:23:53+00:00",
+  "generated_at": "2026-12-14T09:50:00+00:00",
   "source": "https://cx.sinopecsales.com/yjkqiantai/core/toHistoryOilPrice",
-  "total_records": 1355,
+  "total_records": 1360,
   "provinces": [
     {
       "slug": "beijing",
@@ -356,8 +356,8 @@
       "name": "四川",
       "code": 51,
       "file": "sichuan.json",
-      "records": 54,
-      "latest": "2026-11-27",
+      "records": 56,
+      "latest": "2026-12-11",
       "earliest": "2025-11-11",
       "products": [
         "92",
@@ -534,8 +534,8 @@
       "name": "青海",
       "code": 63,
       "file": "qinghai.json",
-      "records": 78,
-      "latest": "2026-11-27",
+      "records": 81,
+      "latest": "2026-12-11",
       "earliest": "2025-11-11",
       "products": [
         "92",
