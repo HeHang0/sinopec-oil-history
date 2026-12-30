@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-26T02:00:35+00:00",
+  "generated_at": "2026-12-30T02:23:44+00:00",
   "source": "https://cx.sinopecsales.com/yjkqiantai/core/toHistoryOilPrice",
   "total_records": 1407,
   "provinces": [
@@ -66,6 +66,7 @@
       "products": [
         "92",
         "95",
+        "98",
         "aipao95",
         "aipao98",
         "0",
